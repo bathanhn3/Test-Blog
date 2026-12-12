@@ -75,8 +75,12 @@ def truncate(text: str, limit: int) -> str:
     return cut.rstrip(" ,.;:-–—") + "…"
 
 
+_VIA_RE = re.compile(r"\s+via\s+@\w+(\s*,\s*@\w+)*\s*$", re.I)
+
+
 def clean_title(text: str | None) -> str:
-    return truncate(strip_html(text), TITLE_MAX)
+    # SEJ thêm đuôi " via @sejournal, @tacgia" vào tiêu đề
+    return truncate(_VIA_RE.sub("", strip_html(text)), TITLE_MAX)
 
 
 def clean_summary(text: str | None) -> str:

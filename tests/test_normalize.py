@@ -47,3 +47,8 @@ def test_dates():
 
 def test_fold_vietnamese():
     assert fold("Cập nhật Thuật toán Đà Nẵng") == "cap nhat thuat toan da nang"
+
+
+def test_title_strips_sej_via_suffix():
+    assert clean_title("SEO Still Grew At Chewy via @sejournal, @MattGSouthern") == "SEO Still Grew At Chewy"
+    assert clean_title("Google Expands UCP via @sejournal") == "Google Expands UCP"

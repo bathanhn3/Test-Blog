@@ -109,3 +109,22 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:24px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}aside{border-bottom:1px solid var(--line);padding-bottom:6px}.src{display:flex;flex-wrap:wrap;gap:0 18px}.note{display:none}}
 @media(max-width:600px){.search{max-width:none;order:3;flex-basis:100%}.updated{order:4}.item{grid-template-columns:minmax(0,1fr);gap:4px}.date{display:flex;gap:6px;align-items:baseline}.date b{display:inline;font-size:15px}.trow{grid-template-columns:7.5em minmax(0,1fr) 2em}.item.hot{margin-inline:-8px;padding-inline:8px}}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.view{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.view button{font:inherit;font-size:14px;font-weight:600;min-height:37px;padding:0 12px;border:0;background:none;color:var(--mute);cursor:pointer}
+.view button+button{border-left:1.5px solid var(--line)}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#feed.compact .item{grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:9px 0;align-items:baseline}
+#feed.compact .item.hot{margin-inline:-8px;padding-inline:8px}
+#feed.compact .date{font-size:12px}
+#feed.compact .date b{font-size:15px;display:inline}
+#feed.compact .date{display:flex;flex-direction:column}
+#feed.compact .item p,#feed.compact details.more-src,#feed.compact .by>a,#feed.compact .by .lang,#feed.compact .tag:not(.flag):not(.forum){display:none}
+#feed.compact .tags{float:right;margin:0 0 0 8px}
+#feed.compact .tags:empty{display:none}
+#feed.compact .tag{font-size:11px;padding:1px 6px}
+#feed.compact .item h3{font-size:16px;margin:0 0 2px;line-height:1.35}
+#feed.compact .by{font-size:13px;color:var(--mute);gap:8px}
+#feed.compact .by strong{font-weight:500}
+@media(max-width:600px){#feed.compact .item{grid-template-columns:minmax(0,1fr);gap:2px}#feed.compact .date{flex-direction:row;gap:6px}}
+.alson{display:none}#feed.compact .alson{display:inline}

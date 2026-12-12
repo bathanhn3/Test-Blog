@@ -157,7 +157,7 @@ ${others.length ? `<div class="also"><b>Tin quan trọng khác</b>${others.map(n
 <div><div class="tags">${hot ? '<span class="tag flag">Quan trọng</span>' : ""}${forum ? '<span class="tag forum">Diễn đàn</span>' : ""}${n.tags.map(x => `<button type="button" class="tag" data-tag="${esc(x)}" aria-pressed="${st.tag === x}">${esc(x)}</button>`).join("")}</div>
 <h3><a ${ext(n.url)}>${hl(n.title)}</a></h3>
 ${n.summary ? `<p>${hl(n.summary)}</p>` : ""}
-<div class="by"><strong>${esc(srcName(n.source))}</strong><span class="lang">${n.lang === "vi" ? "Tiếng Việt" : "English"}</span><a ${ext(n.url)}>Đọc bài gốc ↗</a></div>
+<div class="by"><strong>${esc(srcName(n.source))}</strong><span class="lang">${n.lang === "vi" ? "Tiếng Việt" : "English"}</span><a ${ext(n.url)}>Đọc bài gốc ↗</a>${n.also?.length ? `<span class="alson">+${n.also.length} nguồn khác</span>` : ""}</div>
 ${n.also?.length ? `<details class="more-src"><summary>+${n.also.length} nguồn khác cùng đưa tin</summary><ul>${n.also.map(a => `<li><a ${ext(a.url)}>${esc(a.title)}</a><small>${esc(srcName(a.source))}</small></li>`).join("")}</ul></details>` : ""}
 </div></article>`;
   }
@@ -207,6 +207,19 @@ ${n.also?.length ? `<details class="more-src"><summary>+${n.also.length} nguồn
     if (e.target.id === "reset") { st.tag = ""; st.q = ""; st.lang = ""; $("q").value = ""; setSrcs(true); }
   });
   $("srcs").addEventListener("change", e => { e.target.checked ? st.srcs.add(e.target.value) : st.srcs.delete(e.target.value); st.shown = PAGE; render(); });
+  /* Kiểu hiển thị Gọn / Đầy đủ, nhớ trong localStorage */
+  let view = "full";
+  try { view = localStorage.getItem("seo-view") === "compact" ? "compact" : "full"; } catch (e) {}
+  const applyView = () => {
+    $("feed").classList.toggle("compact", view === "compact");
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+  };
+  document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+    view = b.dataset.view;
+    try { localStorage.setItem("seo-view", view); } catch (e) {}
+    applyView();
+  }));
+  applyView();
   $("q").addEventListener("input", e => { st.q = e.target.value.trim(); st.shown = PAGE; render(); });
   $("sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
   const navs = [...document.querySelectorAll("nav a[href^='#']")];

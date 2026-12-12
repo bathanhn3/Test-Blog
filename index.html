@@ -68,10 +68,16 @@ description: Tổng hợp tin tức SEO mới nhất từ các nguồn uy tín, 
         <h2 id="fh">Tin mới nhất</h2>
         <p id="count" aria-live="polite"></p>
       </div>
-      <select id="sort" class="sort" aria-label="Sắp xếp">
-        <option value="new">Mới nhất trước</option>
-        <option value="hot">Tin quan trọng trước</option>
-      </select>
+      <div class="tools">
+        <div class="view" role="group" aria-label="Kiểu hiển thị">
+          <button type="button" data-view="full" aria-pressed="true">Đầy đủ</button>
+          <button type="button" data-view="compact" aria-pressed="false">Gọn</button>
+        </div>
+        <select id="sort" class="sort" aria-label="Sắp xếp">
+          <option value="new">Mới nhất trước</option>
+          <option value="hot">Tin quan trọng trước</option>
+        </select>
+      </div>
     </div>
     <div id="feed"><div class="empty"><p>Đang tải tin…</p></div></div>
     <div class="more" id="more"></div>
