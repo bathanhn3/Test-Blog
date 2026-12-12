@@ -119,16 +119,20 @@
   stale_hours: 36  # SEL ít đăng cuối tuần
   enabled: true
 
+# BHW gộp 10 chuyên mục liên quan SEO (không lấy Marketplace), mỗi mục 15 thread mới nhất:
+# Black Hat SEO, White Hat SEO, Local SEO, Link Building, Black Hat SEO Tools, AI in Digital Marketing,
+# Blogging, Cloaking and Content Generators, Online Reputation Management, Voice Search.
+# Danh sách nằm trong Apps Script (FEEDS.bhw); thêm/bớt chuyên mục thì sửa ở đó.
 - id: bhw
   name: BlackHatWorld
-  home: https://www.blackhatworld.com/forums/black-hat-seo.28/
+  home: https://www.blackhatworld.com/forums/
   type: sheet_csv
   url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWqNAOGQZG1PA3wfauh5-0-xnCUBJaXBvHFZmmzk_Tq2MvCkZ3d-7vAAGwV-dtEyAnJL8_hsCVJj61/pub?gid=1319994026&single=true&output=csv"
   url_env: SHEET_CSV_BHW
   lang: en
   kind: forum
   priority: 10
-  max_items: 30
+  max_items: 150
   stale_hours: 12
   enabled: true
 
