@@ -102,6 +102,7 @@
 
 # ---- Nguồn qua Google Sheet "SEO Dashboard - Feeds" (IMPORTFEED -> Publish to web CSV) ----
 # Máy chủ GitHub bị Cloudflare/Reddit chặn, nhưng máy chủ Google lấy được.
+# Apps Script "SEO Dashboard - Refresh feeds" (cùng tài khoản) đổi tham số cb mỗi giờ để Google không trả bản cũ.
 # Sheet (tài khoản bathanhn3@gmail.com): https://docs.google.com/spreadsheets/d/14JZwhFR32cKwd3uvAb4CwGnZB_lijdIeuTzRXnGRn5Q/edit
 # Mỗi nguồn là một tab: reddit (gid=0), bhw (gid=1319994026), sel (gid=1584305754).
 # Link CSV publish: .../pub?gid=<GID>&single=true&output=csv (có thể ghi đè bằng Repository variable trong url_env).
@@ -115,7 +116,7 @@
   kind: news
   priority: 60
   max_items: 30
-  stale_hours: 12
+  stale_hours: 36  # SEL ít đăng cuối tuần
   enabled: true
 
 - id: bhw
