@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 import feedparser
 import requests
 
-USER_AGENT = "SEO-Dashboard-Bot/1.0 (+https://bathanhn3.github.io/Test-Blog/)"
+USER_AGENT = "SEO-Dashboard-Bot/1.0 (+https://bathanhn3.github.io/seo-dashboard/)"
 TIMEOUT = (10, 20)
 RETRY_WAITS = (2, 6)
 RETRY_STATUS = {429, 500, 502, 503, 504}

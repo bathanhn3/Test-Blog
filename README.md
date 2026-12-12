@@ -1,11 +1,11 @@
-# Bản tin SEO (Test-Blog)
+# Bản tin SEO (seo-dashboard)
 
 Dashboard tổng hợp tin SEO mới nhất (tiếng Anh + tiếng Việt), tự cập nhật mỗi 2 giờ bằng GitHub Actions và chạy miễn phí trên GitHub Pages.
 
-- Trang chủ `/Test-Blog/`: dashboard tin SEO
-- Blog cũ: `/Test-Blog/blog/`
+- Trang chủ `/seo-dashboard/`: dashboard tin SEO
+- Blog cũ: `/seo-dashboard/blog/`
 
-[![Update news & deploy](https://github.com/bathanhn3/Test-Blog/actions/workflows/update-and-deploy.yml/badge.svg)](https://github.com/bathanhn3/Test-Blog/actions/workflows/update-and-deploy.yml)
+[![Update news & deploy](https://github.com/bathanhn3/seo-dashboard/actions/workflows/update-and-deploy.yml/badge.svg)](https://github.com/bathanhn3/seo-dashboard/actions/workflows/update-and-deploy.yml)
 
 ## Cách hoạt động
 
@@ -51,7 +51,7 @@ python scripts/fetch_news.py --dry-run             # lấy nhưng không ghi fil
 python scripts/fetch_news.py --offline tests/fixtures/feeds   # dùng feed mẫu
 
 bundle install
-bundle exec jekyll serve                           # http://localhost:4000/Test-Blog/
+bundle exec jekyll serve                           # http://localhost:4000/seo-dashboard/
 ```
 
 ## Cài đặt GitHub cần có

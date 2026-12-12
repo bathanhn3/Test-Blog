@@ -1,7 +1,7 @@
 title: Test Blog
 description: A basic Jekyll static site deployed with GitHub Pages.
 url: "https://bathanhn3.github.io"
-baseurl: "/Test-Blog"
+baseurl: "/seo-dashboard"
 lang: vi
 timezone: Asia/Bangkok
 
