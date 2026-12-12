@@ -132,8 +132,9 @@
   stale_hours: 12
   enabled: true
 
-# Reddit: TẮT. Kiểm tra 12/12/2026: IMPORTFEED r/SEO/.rss chỉ trả bài cũ đến 17/11/2026 (Reddit đã
-# ngừng RSS, Google trả bản lưu cũ); feed gộp nhiều subreddit và /new trả rỗng.
+# Reddit: không dùng RSS của Reddit (Reddit ngừng RSS 17/11/2026 và chặn máy chủ Google).
+# Lấy qua Google Alerts "site:reddit.com/r/SEO|bigseo|TechSEO" (RSS, As-it-happens, All results) trên
+# tài khoản của Sheet; Apps Script gộp 3 alert mỗi giờ, bóc link reddit thật, cộng dồn tối đa 150 dòng vào tab reddit.
 - id: reddit
   name: Reddit (r/SEO, r/bigseo, r/TechSEO)
   home: https://www.reddit.com/r/SEO+bigseo+TechSEO/
@@ -144,7 +145,8 @@
   kind: community
   priority: 10
   max_items: 30
-  enabled: false
+  stale_hours: 48  # Alerts về không đều
+  enabled: true
 
 # ---- Nguồn tuỳ chọn (bật sau) ----
 - id: yoast

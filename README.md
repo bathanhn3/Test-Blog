@@ -39,6 +39,8 @@ Trình duyệt tải data/*.json rồi vẽ giao diện (assets/js/dashboard.js)
 
 **Bật nguồn qua Google Sheet (Search Engine Land, BlackHatWorld):** publish từng tab IMPORTFEED dạng CSV, rồi thêm Repository variables `SHEET_CSV_SEL`, `SHEET_CSV_BHW` (Settings → Secrets and variables → Actions → Variables) với URL CSV, và đặt `enabled: true` cho `sel`/`bhw` trong `sources.yml`. CSV cần các cột `Title, Author, URL, Date Created, Summary`, múi giờ Sheet GMT+7.
 
+**Reddit:** không dùng RSS của Reddit (đã ngừng, và Reddit chặn máy chủ Google). Tạo Google Alerts `site:reddit.com/r/SEO`, `site:reddit.com/r/bigseo`, `site:reddit.com/r/TechSEO` (Deliver to: RSS feed, As-it-happens, All results) trên cùng tài khoản với Sheet. Apps Script `fetchRedditAlerts()` gộp các feed này mỗi giờ, đổi link `google.com/url?...` thành link reddit thật và cộng dồn vào tab `reddit` (nguồn `reddit` trong `sources.yml`).
+
 ## Chạy trên máy
 
 ```bash
