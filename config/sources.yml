@@ -102,43 +102,42 @@
 
 # ---- Nguồn qua Google Sheet "SEO Dashboard - Feeds" (IMPORTFEED -> Publish to web CSV) ----
 # Máy chủ GitHub bị Cloudflare/Reddit chặn, nhưng máy chủ Google lấy được.
-# Mỗi nguồn là một tab: reddit (gid=0), bhw (gid=1415579525), sel (gid=906106555).
-# Khi Thanh publish Sheet, điền `url` dạng:
-#   https://docs.google.com/spreadsheets/d/e/<PUB_ID>/pub?gid=<GID>&single=true&output=csv
-# rồi đặt enabled: true. (Có thể ghi đè bằng Repository variable trong url_env.)
+# Sheet (tài khoản bathanhn3@gmail.com): https://docs.google.com/spreadsheets/d/14JZwhFR32cKwd3uvAb4CwGnZB_lijdIeuTzRXnGRn5Q/edit
+# Mỗi nguồn là một tab: reddit (gid=0), bhw (gid=1319994026), sel (gid=1584305754).
+# Link CSV publish: .../pub?gid=<GID>&single=true&output=csv (có thể ghi đè bằng Repository variable trong url_env).
 - id: sel
   name: Search Engine Land
   home: https://searchengineland.com
   type: sheet_csv
-  url: ""
+  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWqNAOGQZG1PA3wfauh5-0-xnCUBJaXBvHFZmmzk_Tq2MvCkZ3d-7vAAGwV-dtEyAnJL8_hsCVJj61/pub?gid=1584305754&single=true&output=csv"
   url_env: SHEET_CSV_SEL
   lang: en
   kind: news
   priority: 60
   max_items: 30
   stale_hours: 12
-  enabled: false
+  enabled: true
 
 - id: bhw
   name: BlackHatWorld
   home: https://www.blackhatworld.com/forums/black-hat-seo.28/
   type: sheet_csv
-  url: ""
+  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWqNAOGQZG1PA3wfauh5-0-xnCUBJaXBvHFZmmzk_Tq2MvCkZ3d-7vAAGwV-dtEyAnJL8_hsCVJj61/pub?gid=1319994026&single=true&output=csv"
   url_env: SHEET_CSV_BHW
   lang: en
   kind: forum
   priority: 10
   max_items: 30
   stale_hours: 12
-  enabled: false
+  enabled: true
 
-# Reddit: feed gộp r/SEO + r/bigseo + r/TechSEO (bài "hot"). Reddit hay từ chối máy chủ Google
-# một lúc rồi lại cho, nên thỉnh thoảng sẽ báo lỗi; tin cũ vẫn được giữ.
+# Reddit: TẮT. Kiểm tra 12/12/2026: IMPORTFEED r/SEO/.rss chỉ trả bài cũ đến 17/11/2026 (Reddit đã
+# ngừng RSS, Google trả bản lưu cũ); feed gộp nhiều subreddit và /new trả rỗng.
 - id: reddit
   name: Reddit (r/SEO, r/bigseo, r/TechSEO)
   home: https://www.reddit.com/r/SEO+bigseo+TechSEO/
   type: sheet_csv
-  url: ""
+  url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQWqNAOGQZG1PA3wfauh5-0-xnCUBJaXBvHFZmmzk_Tq2MvCkZ3d-7vAAGwV-dtEyAnJL8_hsCVJj61/pub?gid=0&single=true&output=csv"
   url_env: SHEET_CSV_REDDIT
   lang: en
   kind: community
