@@ -48,6 +48,7 @@ jobs:
         env:
           SHEET_CSV_SEL: ${{ vars.SHEET_CSV_SEL }}
           SHEET_CSV_BHW: ${{ vars.SHEET_CSV_BHW }}
+          SHEET_CSV_REDDIT: ${{ vars.SHEET_CSV_REDDIT }}
         run: python scripts/fetch_news.py
 
       - name: Commit data if changed

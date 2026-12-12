@@ -65,9 +65,10 @@ def fetch_source(src: dict, prev: dict, offline: Path | None, have_items: bool) 
         return rss.fetch(src["url"], prev.get("etag") if have_items else None,
                          prev.get("last_modified") if have_items else None)
     if src["type"] == "sheet_csv":
-        url = os.environ.get(src.get("url_env", ""), "").strip()
+        # URL CSV publish: biến môi trường (nếu có) ưu tiên hơn `url` trong sources.yml
+        url = (os.environ.get(src.get("url_env", ""), "") if src.get("url_env") else "").strip() or src.get("url", "")
         if not url:
-            return FetchResult(ok=False, error=f"missing_env: {src.get('url_env')}")
+            return FetchResult(ok=False, error="missing_url: chưa có link CSV của Sheet")
         return sheet_csv.fetch(url)
     return FetchResult(ok=False, error=f"unknown_type: {src['type']}")
 

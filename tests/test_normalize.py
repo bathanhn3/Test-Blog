@@ -52,3 +52,8 @@ def test_fold_vietnamese():
 def test_title_strips_sej_via_suffix():
     assert clean_title("SEO Still Grew At Chewy via @sejournal, @MattGSouthern") == "SEO Still Grew At Chewy"
     assert clean_title("Google Expands UCP via @sejournal") == "Google Expands UCP"
+
+
+def test_summary_strips_reddit_footer():
+    assert clean_summary("<p>My traffic dropped.</p> submitted by /u/seo_guy [link] [comments]") == "My traffic dropped."
+    assert clean_summary("submitted by /u/seo_guy [link] [comments]") == ""

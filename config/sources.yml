@@ -100,12 +100,17 @@
   max_items: 20
   enabled: true
 
-# ---- Nguồn qua Google Sheet (IMPORTFEED -> Publish to web CSV) ----
-# Bật khi Thanh đã tạo Sheet và thêm Repository variable tương ứng (xem README).
+# ---- Nguồn qua Google Sheet "SEO Dashboard - Feeds" (IMPORTFEED -> Publish to web CSV) ----
+# Máy chủ GitHub bị Cloudflare/Reddit chặn, nhưng máy chủ Google lấy được.
+# Mỗi nguồn là một tab: reddit (gid=0), bhw (gid=1415579525), sel (gid=906106555).
+# Khi Thanh publish Sheet, điền `url` dạng:
+#   https://docs.google.com/spreadsheets/d/e/<PUB_ID>/pub?gid=<GID>&single=true&output=csv
+# rồi đặt enabled: true. (Có thể ghi đè bằng Repository variable trong url_env.)
 - id: sel
   name: Search Engine Land
   home: https://searchengineland.com
   type: sheet_csv
+  url: ""
   url_env: SHEET_CSV_SEL
   lang: en
   kind: news
@@ -116,14 +121,29 @@
 
 - id: bhw
   name: BlackHatWorld
-  home: https://www.blackhatworld.com
+  home: https://www.blackhatworld.com/forums/black-hat-seo.28/
   type: sheet_csv
+  url: ""
   url_env: SHEET_CSV_BHW
   lang: en
   kind: forum
   priority: 10
   max_items: 30
-  stale_hours: 6
+  stale_hours: 12
+  enabled: false
+
+# Reddit: feed gộp r/SEO + r/bigseo + r/TechSEO (bài "hot"). Reddit hay từ chối máy chủ Google
+# một lúc rồi lại cho, nên thỉnh thoảng sẽ báo lỗi; tin cũ vẫn được giữ.
+- id: reddit
+  name: Reddit (r/SEO, r/bigseo, r/TechSEO)
+  home: https://www.reddit.com/r/SEO+bigseo+TechSEO/
+  type: sheet_csv
+  url: ""
+  url_env: SHEET_CSV_REDDIT
+  lang: en
+  kind: community
+  priority: 10
+  max_items: 30
   enabled: false
 
 # ---- Nguồn tuỳ chọn (bật sau) ----

@@ -86,6 +86,9 @@ def clean_title(text: str | None) -> str:
 def clean_summary(text: str | None) -> str:
     s = strip_html(text)
     s = _APPEARED_RE.sub("", s).strip()
+    # Reddit: bỏ dòng "submitted by /u/abc [link] [comments]"
+    s = re.sub(r"\s*submitted by\s+/u/\S+(\s*\[(link|comments)\])*\s*$", "", s, flags=re.I).strip()
+    s = re.sub(r"^\s*submitted by\s+/u/\S+.*$", "", s, flags=re.I).strip()
     s = re.sub(r"\s*(\[(…|\.\.\.)\]|Continue reading.*|Read more.*|Đọc thêm.*)$", "", s, flags=re.I).strip()
     return truncate(s, SUMMARY_MAX)
 
