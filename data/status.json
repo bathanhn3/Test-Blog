@@ -1,5 +1,102 @@
 {
- "last_run": null,
- "run_url": null,
- "sources": {}
+ "last_run": "2026-12-12T07:23:10Z",
+ "run_url": "https://github.com/bathanhn3/Test-Blog/actions/runs/48946631520",
+ "sources": {
+  "gsc": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": null,
+   "last_modified": "Wed, 09 Dec 2026 13:52:06 GMT",
+   "items_in_feed": 10,
+   "new_items": 10,
+   "latest_item": "2026-12-09T00:00:00Z"
+  },
+  "gss": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": null,
+   "last_modified": "Sat, 12 Dec 2026 07:20:43 GMT",
+   "items_in_feed": 1,
+   "new_items": 1,
+   "latest_item": "2026-12-09T12:43:26Z"
+  },
+  "sej": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": null,
+   "last_modified": "Sat, 12 Dec 2026 07:00:35 GMT",
+   "items_in_feed": 20,
+   "new_items": 20,
+   "latest_item": "2026-12-11T21:08:29Z"
+  },
+  "ser": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": null,
+   "last_modified": "Fri, 11 Dec 2026 16:07:19 GMT",
+   "items_in_feed": 15,
+   "new_items": 15,
+   "latest_item": "2026-12-11T15:00:00Z"
+  },
+  "ahr": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": "W/\"f6a1c85a29cdeadcf2f19c5108867c98\"",
+   "last_modified": "Fri, 11 Dec 2026 12:24:38 GMT",
+   "items_in_feed": 10,
+   "new_items": 10,
+   "latest_item": "2026-12-10T11:02:55Z"
+  },
+  "sem": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": null,
+   "last_modified": null,
+   "items_in_feed": 20,
+   "new_items": 20,
+   "latest_item": "2026-12-11T15:10:00Z"
+  },
+  "sgn": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": "\"a674ae4bf9bf75ce31d891282af6ea43\"",
+   "last_modified": "Thu, 10 Dec 2026 09:43:17 GMT",
+   "items_in_feed": 10,
+   "new_items": 10,
+   "latest_item": "2026-12-10T06:20:09Z"
+  },
+  "moz": {
+   "ok": true,
+   "http": 200,
+   "last_ok": "2026-12-12T07:23:10Z",
+   "last_error": null,
+   "consecutive_failures": 0,
+   "etag": null,
+   "last_modified": "Fri, 11 Dec 2026 12:34:08 GMT",
+   "items_in_feed": 10,
+   "new_items": 10,
+   "latest_item": "2026-12-11T08:00:00Z"
+  }
+ }
 }
