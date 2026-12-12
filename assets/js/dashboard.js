@@ -2,7 +2,7 @@
    Không thư viện ngoài. Mọi chuỗi từ dữ liệu đều đi qua esc() trước khi chèn vào HTML. */
 (function () {
 "use strict";
-const TZ = "Asia/Bangkok", PAGE = 10, HOT_HOURS = 72;
+const TZ = "Asia/Bangkok", PAGE = 30, HOT_HOURS = 72;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
