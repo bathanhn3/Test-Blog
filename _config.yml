@@ -1,6 +1,6 @@
 title: Test Blog
 description: A basic Jekyll static site deployed with GitHub Pages.
-url: ""
+url: "https://bathanhn3.github.io"
 baseurl: "/Test-Blog"
 lang: vi
 timezone: Asia/Bangkok
@@ -18,3 +18,10 @@ exclude:
   - .jekyll-server*.log
   - vendor/
   - node_modules/
+  - scripts/
+  - tests/
+  - config/
+  - schema/
+  - requirements-dev.txt
+  - pytest.ini
+  - "*.py"

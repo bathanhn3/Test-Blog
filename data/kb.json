@@ -1,0 +1,33 @@
+[
+ {"name": "Nền tảng SEO", "icon": "M4 20h16M6 16V9m6 7V5m6 11v-5", "articles": [
+  ["Hướng dẫn SEO cơ bản cho người mới", "Google Search Central", "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"],
+  ["Cách Google Tìm kiếm hoạt động", "Google Search Central", "https://developers.google.com/search/docs/fundamentals/how-search-works"],
+  ["Tạo nội dung hữu ích, đáng tin cậy, ưu tiên con người", "Google Search Central", "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"],
+  ["Chính sách spam của Google", "Google Search Central", "https://developers.google.com/search/docs/essentials/spam-policies"]
+ ]},
+ {"name": "Technical SEO", "icon": "M8 9l-4 3 4 3m8-6 4 3-4 3M13 6l-2 12", "articles": [
+  ["Giới thiệu robots.txt", "Google Search Central", "https://developers.google.com/search/docs/crawling-indexing/robots/intro"],
+  ["Sitemap: tạo và gửi cho Google", "Google Search Central", "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"],
+  ["Core Web Vitals: LCP, INP, CLS", "web.dev", "https://web.dev/articles/vitals"],
+  ["Canonical và URL trùng lặp", "Google Search Central", "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"],
+  ["Dữ liệu có cấu trúc hoạt động thế nào", "Google Search Central", "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"]
+ ]},
+ {"name": "Nội dung và từ khoá", "icon": "M5 5h14M5 10h14M5 15h9", "articles": [
+  ["Nghiên cứu từ khoá từ A đến Z", "Ahrefs", "https://ahrefs.com/blog/keyword-research/"],
+  ["Search intent: hiểu ý định tìm kiếm", "Semrush", "https://www.semrush.com/blog/search-intent/"],
+  ["Viết tiêu đề trang hiển thị tốt trên Google", "Google Search Central", "https://developers.google.com/search/docs/appearance/title-link"],
+  ["Kiểm soát đoạn mô tả (snippet)", "Google Search Central", "https://developers.google.com/search/docs/appearance/snippet"]
+ ]},
+ {"name": "AI Search", "icon": "M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z", "articles": [
+  ["Tính năng AI trên Google Tìm kiếm và trang web của bạn", "Google Search Central", "https://developers.google.com/search/docs/appearance/ai-features"],
+  ["Nội dung do AI tạo: hướng dẫn của Google", "Google Search Central", "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content"]
+ ]},
+ {"name": "Local SEO", "icon": "M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z", "articles": [
+  ["Cải thiện thứ hạng địa phương trên Google", "Google Business Profile", "https://support.google.com/business/answer/7091"],
+  ["Local SEO: hướng dẫn đầy đủ", "Moz", "https://moz.com/learn/seo/local"]
+ ]},
+ {"name": "Link building", "icon": "M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1m2 4a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1", "articles": [
+  ["Link building cho người mới", "Ahrefs", "https://ahrefs.com/blog/link-building/"],
+  ["Gắn thẻ rel cho link ra ngoài (nofollow, sponsored, ugc)", "Google Search Central", "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"]
+ ]}
+]

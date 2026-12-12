@@ -1,38 +1,65 @@
-# Test-Blog
+# Bản tin SEO (Test-Blog)
 
-Basic static blog using Jekyll and GitHub Pages.
+Dashboard tổng hợp tin SEO mới nhất (tiếng Anh + tiếng Việt), tự cập nhật mỗi 2 giờ bằng GitHub Actions và chạy miễn phí trên GitHub Pages.
 
-## Local development
+- Trang chủ `/Test-Blog/`: dashboard tin SEO
+- Blog cũ: `/Test-Blog/blog/`
 
-Install Ruby, then run:
+[![Update news & deploy](https://github.com/bathanhn3/Test-Blog/actions/workflows/update-and-deploy.yml/badge.svg)](https://github.com/bathanhn3/Test-Blog/actions/workflows/update-and-deploy.yml)
 
-```bash
-bundle install
-bundle exec jekyll serve
+## Cách hoạt động
+
+```
+GitHub Actions (cron mỗi 2 giờ, phút 17 UTC)
+  └─ scripts/fetch_news.py: lấy RSS -> chuẩn hoá -> khử trùng -> gắn chủ đề
+       └─ ghi data/news.json + data/status.json -> commit (nếu đổi)
+            └─ bundle exec jekyll build (Jekyll 4.3) -> deploy GitHub Pages
+Trình duyệt tải data/*.json rồi vẽ giao diện (assets/js/dashboard.js)
 ```
 
-Open `http://localhost:4000/Test-Blog/`.
+| Thư mục / file | Vai trò |
+|---|---|
+| `config/sources.yml` | Danh sách nguồn: bật/tắt, URL feed, ngôn ngữ, ưu tiên |
+| `config/topics.yml` | Từ điển chủ đề và luật "Quan trọng" (không dùng AI) |
+| `scripts/` | Bộ lấy tin Python |
+| `data/news.json` | Tin trong 90 ngày gần nhất (Actions tạo) |
+| `data/status.json` | Tình trạng từng nguồn (Actions tạo) |
+| `data/kb.json` | Khu "Kiến thức SEO" (sửa tay) |
+| `data/archive/YYYY-MM.json` | Tin cũ hơn 90 ngày |
+| `.github/workflows/update-and-deploy.yml` | Lấy tin + build + deploy |
+| `.github/workflows/ci.yml` | Chạy test khi mở pull request |
 
-## Deploy to GitHub Pages
+## Việc thường làm
 
-This repo includes `.github/workflows/pages.yml`.
+**Thêm/tắt nguồn:** sửa `config/sources.yml` (`enabled: true/false`). Không cần sửa code.
 
-1. Push to `main` or `master`.
-2. In GitHub, open `Settings > Pages`.
-3. Set `Build and deployment > Source` to `GitHub Actions`.
-4. The workflow builds the Jekyll site and deploys it to GitHub Pages.
+**Sửa khu Kiến thức SEO:** sửa `data/kb.json` ngay trên GitHub. Mỗi bài là `["Tiêu đề", "Nguồn/ghi chú", "https://link"]`.
 
-If this repository is renamed or deployed as a user site like `username.github.io`, update `baseurl` in `_config.yml`.
+**Chạy cập nhật ngay:** tab Actions → *Update news & deploy* → *Run workflow*.
 
-## Troubleshooting
+**Bật nguồn qua Google Sheet (Search Engine Land, BlackHatWorld):** publish từng tab IMPORTFEED dạng CSV, rồi thêm Repository variables `SHEET_CSV_SEL`, `SHEET_CSV_BHW` (Settings → Secrets and variables → Actions → Variables) với URL CSV, và đặt `enabled: true` cho `sel`/`bhw` trong `sources.yml`. CSV cần các cột `Title, Author, URL, Date Created, Summary`, múi giờ Sheet GMT+7.
 
-If the workflow fails at `Setup Pages` with `Get Pages site failed` or `HttpError: Not Found`, GitHub Pages is not enabled for the repository yet.
+## Chạy trên máy
 
-Fix it in GitHub:
+```bash
+pip install -r requirements-dev.txt
+python -m pytest                                   # test
+python scripts/fetch_news.py --only sej,gsc        # lấy thử vài nguồn (ghi vào data/)
+python scripts/fetch_news.py --dry-run             # lấy nhưng không ghi file
+python scripts/fetch_news.py --offline tests/fixtures/feeds   # dùng feed mẫu
 
-1. Open the repository on GitHub.
-2. Go to `Settings > Pages`.
-3. Under `Build and deployment`, set `Source` to `GitHub Actions`.
-4. Re-run the failed workflow.
+bundle install
+bundle exec jekyll serve                           # http://localhost:4000/Test-Blog/
+```
 
-The `actions/configure-pages` action has an `enablement` option, but it requires a Personal Access Token or GitHub App token with Pages/admin permissions. The default `GITHUB_TOKEN` is not enough to enable Pages for a repository.
+## Cài đặt GitHub cần có
+
+- Settings → Pages → Build and deployment → Source = **GitHub Actions**.
+- Workflow tự khai báo quyền (`contents: write` để commit dữ liệu, `pages`, `id-token`).
+- Repo public: phút Actions miễn phí. GitHub có thể tắt cron nếu repo không có hoạt động 60 ngày; commit dữ liệu tự động thường đủ để giữ hoạt động, nếu nhận email cảnh báo thì bấm *Enable* lại.
+
+## Nguyên tắc
+
+- Chi phí bằng 0: không server, không API trả phí.
+- Không lách Cloudflare: nguồn chặn máy chủ thì đi qua Google Sheet IMPORTFEED.
+- Chỉ hiện tiêu đề, đoạn trích ngắn và link về bài gốc.

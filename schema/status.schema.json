@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "data/status.json",
+  "type": "object",
+  "required": ["last_run", "sources"],
+  "properties": {
+    "last_run": {"type": "string"},
+    "run_url": {"type": ["string", "null"]},
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["ok", "consecutive_failures"],
+        "properties": {
+          "ok": {"type": "boolean"},
+          "http": {"type": ["integer", "null"]},
+          "last_ok": {"type": ["string", "null"]},
+          "last_error": {"type": ["string", "null"]},
+          "consecutive_failures": {"type": "integer", "minimum": 0},
+          "stale": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

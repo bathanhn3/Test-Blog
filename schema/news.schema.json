@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "data/news.json",
+  "type": "object",
+  "required": ["schema_version", "updated_at", "sources", "topics", "items"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "lang", "kind"],
+        "properties": {
+          "name": {"type": "string"},
+          "home": {"type": ["string", "null"]},
+          "lang": {"enum": ["en", "vi"]},
+          "kind": {"enum": ["official", "news", "blog", "forum", "community"]}
+        }
+      }
+    },
+    "topics": {"type": "array", "items": {"type": "string"}},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "url", "source", "lang", "published", "tags"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 201},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "source": {"type": "string"},
+          "lang": {"enum": ["en", "vi"]},
+          "published": {"type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"},
+          "fetched": {"type": "string"},
+          "summary": {"type": "string", "not": {"pattern": "<"}},
+          "author": {"type": ["string", "null"]},
+          "tags": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+          "hot": {"type": "boolean"},
+          "hot_reason": {"type": "string"},
+          "date_estimated": {"type": "boolean"},
+          "cluster": {"type": "string"},
+          "dup_of": {"type": "string"},
+          "also": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source", "url", "title"],
+              "properties": {"url": {"type": "string", "pattern": "^https?://"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

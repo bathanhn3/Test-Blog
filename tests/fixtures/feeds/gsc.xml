@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Google Search Central Blog</title>
+  <updated>2026-12-11T16:00:00Z</updated>
+  <entry>
+    <title>Introducing AI Mode data in the Search Console Performance report</title>
+    <link href="https://developers.google.com/search/blog/2026/12/ai-mode-performance-report?utm_source=feed&amp;utm_medium=rss"/>
+    <id>tag:developers.google.com,2026:ai-mode-performance</id>
+    <published>2026-12-10T16:00:00Z</published>
+    <updated>2026-12-10T16:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Site owners can now see &lt;b&gt;AI Mode&lt;/b&gt; impressions and clicks in Search Console.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Google December 2026 core update</title>
+    <link href="https://developers.google.com/search/blog/2026/12/december-2026-core-update"/>
+    <id>tag:developers.google.com,2026:dec-core</id>
+    <published>2026-12-11T17:00:00Z</published>
+    <summary>Today we released the December 2026 core update. It may take up to 2 weeks to complete.</summary>
+  </entry>
+</feed>

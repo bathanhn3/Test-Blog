@@ -1,0 +1,178 @@
+# Danh sách nguồn tin cho dashboard.
+# Thêm/bớt nguồn ở đây, không cần sửa code.
+#   type:     rss | sheet_csv
+#   kind:     official | news | blog | forum | community  (forum/community hiện nhãn "Diễn đàn")
+#   priority: số lớn hơn thắng khi hai nguồn trỏ về cùng một URL
+#   always_hot: mọi bài từ nguồn này được gắn "Quan trọng" (trong 72 giờ đầu)
+#   stale_hours: bài mới nhất cũ hơn ngưỡng này thì cảnh báo "stale"
+
+- id: gsc
+  name: Google Search Central Blog
+  home: https://developers.google.com/search/blog
+  type: rss
+  url: https://developers.google.com/search/blog/feed.xml
+  lang: en
+  kind: official
+  priority: 100
+  always_hot: true
+  max_items: 20
+  stale_hours: 1440
+  enabled: true
+
+- id: gss
+  name: Google Search Status
+  home: https://status.search.google.com
+  type: rss
+  url: https://status.search.google.com/en/feed.atom
+  lang: en
+  kind: official
+  priority: 100
+  always_hot: true
+  max_items: 20
+  enabled: true
+
+- id: sej
+  name: Search Engine Journal
+  home: https://www.searchenginejournal.com
+  type: rss
+  url: https://www.searchenginejournal.com/category/news/feed/
+  lang: en
+  kind: news
+  priority: 60
+  max_items: 30
+  stale_hours: 72
+  enabled: true
+
+- id: ser
+  name: Search Engine Roundtable
+  home: https://www.seroundtable.com
+  type: rss
+  url: https://www.seroundtable.com/index.xml
+  lang: en
+  kind: news
+  priority: 60
+  max_items: 40
+  stale_hours: 48
+  enabled: true
+
+- id: ahr
+  name: Ahrefs Blog
+  home: https://ahrefs.com/blog
+  type: rss
+  url: https://ahrefs.com/blog/feed/
+  lang: en
+  kind: blog
+  priority: 40
+  max_items: 20
+  enabled: true
+
+- id: sem
+  name: Semrush Blog
+  home: https://www.semrush.com/blog
+  type: rss
+  url: https://www.semrush.com/blog/feed/
+  lang: en
+  kind: blog
+  priority: 40
+  max_items: 20
+  enabled: true
+
+- id: sgn
+  name: SEONGON
+  home: https://seongon.com
+  type: rss
+  url: https://seongon.com/feed
+  lang: vi
+  kind: blog
+  priority: 40
+  max_items: 20
+  enabled: true
+
+# Moz: Apps Script lấy được, chưa thử từ Actions. Bật thử; nếu 403 kéo dài thì chuyển sang Sheet.
+- id: moz
+  name: Moz Blog
+  home: https://moz.com/blog
+  type: rss
+  url: https://moz.com/posts/rss/blog
+  lang: en
+  kind: blog
+  priority: 40
+  max_items: 20
+  enabled: true
+
+# ---- Nguồn qua Google Sheet (IMPORTFEED -> Publish to web CSV) ----
+# Bật khi Thanh đã tạo Sheet và thêm Repository variable tương ứng (xem README).
+- id: sel
+  name: Search Engine Land
+  home: https://searchengineland.com
+  type: sheet_csv
+  url_env: SHEET_CSV_SEL
+  lang: en
+  kind: news
+  priority: 60
+  max_items: 30
+  stale_hours: 12
+  enabled: false
+
+- id: bhw
+  name: BlackHatWorld
+  home: https://www.blackhatworld.com
+  type: sheet_csv
+  url_env: SHEET_CSV_BHW
+  lang: en
+  kind: forum
+  priority: 10
+  max_items: 30
+  stale_hours: 6
+  enabled: false
+
+# ---- Nguồn tuỳ chọn (bật sau) ----
+- id: yoast
+  name: Yoast
+  home: https://yoast.com/seo-blog/
+  type: rss
+  url: https://yoast.com/feed/
+  lang: en
+  kind: blog
+  priority: 30
+  enabled: false
+
+- id: gsqi
+  name: GSQi
+  home: https://www.gsqi.com/marketing-blog/
+  type: rss
+  url: https://www.gsqi.com/marketing-blog/feed/
+  lang: en
+  kind: blog
+  priority: 30
+  enabled: false
+
+- id: gmemo
+  name: Growth Memo
+  home: https://www.growth-memo.com
+  type: rss
+  url: https://www.growth-memo.com/feed
+  lang: en
+  kind: blog
+  priority: 30
+  enabled: false
+
+- id: sf
+  name: Screaming Frog
+  home: https://www.screamingfrog.co.uk/blog/
+  type: rss
+  url: https://www.screamingfrog.co.uk/feed/
+  lang: en
+  kind: blog
+  priority: 30
+  enabled: false
+
+- id: bing
+  name: Bing Webmaster Blog
+  home: https://blogs.bing.com/webmaster
+  type: rss
+  url: https://blogs.bing.com/webmaster/feed
+  lang: en
+  kind: official
+  priority: 90
+  enabled: false

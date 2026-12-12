@@ -6,3 +6,6 @@ _site/
 vendor/
 Gemfile.lock
 .jekyll-server*.log
+__pycache__/
+*.pyc
+.pytest_cache/

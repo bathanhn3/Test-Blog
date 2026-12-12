@@ -1,0 +1,126 @@
+# Từ điển chủ đề (không dùng AI).
+# Khớp theo ranh giới từ, không phân biệt hoa thường; tiếng Việt được so cả có dấu và không dấu.
+# Điểm: khớp trong tiêu đề = 2, trong tóm tắt = 1. Cần >= min_score mới gắn chủ đề. Tối đa max_tags chủ đề/bài.
+# Thứ tự chủ đề ở đây cũng là thứ tự bộ lọc trên trang.
+min_score: 2
+max_tags: 3
+
+topics:
+  Core Update:
+    - core update
+    - algorithm update
+    - ranking volatility
+    - ranking update
+    - spam update
+    - helpful content
+    - site reputation abuse
+    - cập nhật thuật toán
+    - thuật toán google
+  AI Search:
+    - ai overview
+    - ai overviews
+    - ai mode
+    - sge
+    - chatgpt
+    - gemini
+    - perplexity
+    - llm
+    - llms
+    - geo
+    - generative engine
+    - ai search
+    - tìm kiếm ai
+  Technical:
+    - crawl
+    - crawling
+    - crawler
+    - crawlers
+    - index
+    - indexing
+    - indexed
+    - robots.txt
+    - sitemap
+    - sitemaps
+    - canonical
+    - core web vitals
+    - inp
+    - lcp
+    - javascript seo
+    - schema
+    - structured data
+    - hreflang
+    - redirect
+    - redirects
+    - technical seo
+    - kỹ thuật
+    - dữ liệu có cấu trúc
+  Content:
+    - content
+    - e-e-a-t
+    - eeat
+    - copywriting
+    - keyword research
+    - search intent
+    - nội dung
+    - từ khoá
+    - từ khóa
+  Link building:
+    - backlink
+    - backlinks
+    - link building
+    - digital pr
+    - pbn
+    - guest post
+    - anchor text
+    - liên kết
+  Local:
+    - google business profile
+    - local seo
+    - local pack
+    - google maps
+    - maps
+    - seo local
+  Search Console:
+    - search console
+    - gsc
+  Analytics:
+    - ga4
+    - google analytics
+    - looker studio
+    - analytics
+  E-commerce:
+    - merchant center
+    - google shopping
+    - shopping ads
+    - product schema
+    - ecommerce
+    - e-commerce
+    - thương mại điện tử
+  Tools:
+    - screaming frog
+    - ahrefs
+    - semrush
+    - plugin
+    - tool
+    - tools
+    - chrome extension
+    - công cụ
+
+hot:
+  # Nguồn có always_hot: true trong sources.yml luôn "Quan trọng".
+  keywords:
+    - core update
+    - spam update
+    - ranking incident
+    - indexing issue
+    - serving issue
+    - crawling issue
+    - outage
+    - deprecated
+    - deprecating
+    - deprecation
+    - sunset
+    - no longer support
+    - no longer supported
+  # Diễn đàn không bao giờ được gắn "Quan trọng" chỉ vì từ khoá.
+  never_kinds: [forum, community]
